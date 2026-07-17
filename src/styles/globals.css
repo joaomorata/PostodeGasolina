@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Manrope', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #eefaf2;
+  --color-brand-100: #d5f2df;
+  --color-brand-200: #ade6c1;
+  --color-brand-300: #79d29e;
+  --color-brand-400: #45b87a;
+  --color-brand-500: #229a5f;
+  --color-brand-600: #167c4c;
+  --color-brand-700: #14623f;
+  --color-brand-800: #134e35;
+  --color-brand-900: #11412d;
+
+  --color-accent-500: #ff6b4a;
+  --color-accent-600: #ea5230;
+
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+}
+
+:root {
+  --bg-app: #f7f8f6;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f1f3ef;
+  --bg-elevated: #ffffff;
+  --border-subtle: #e6e8e3;
+  --text-primary: #14181a;
+  --text-secondary: #5c6560;
+  --text-tertiary: #8b938d;
+  --shadow-card: 0 1px 2px rgba(20, 24, 22, 0.04), 0 8px 24px -12px rgba(20, 24, 22, 0.12);
+  color-scheme: light;
+}
+
+.dark {
+  --bg-app: #10130f;
+  --bg-surface: #171b16;
+  --bg-surface-2: #1e231c;
+  --bg-elevated: #20251e;
+  --border-subtle: #2a3026;
+  --text-primary: #f2f4f0;
+  --text-secondary: #a3ac9e;
+  --text-tertiary: #717a6d;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px -12px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+* {
+  border-color: var(--border-subtle);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 999px;
+}
+
+.leaflet-container {
+  background: var(--bg-surface-2) !important;
+  font-family: var(--font-sans) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border-radius: 1rem !important;
+  box-shadow: var(--shadow-card) !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  width: 260px !important;
+}
+.leaflet-popup-tip {
+  background: var(--bg-elevated) !important;
+}
+.leaflet-control-zoom a {
+  background: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+@keyframes marker-pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.marker-pop {
+  animation: marker-pop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
