@@ -137,9 +137,14 @@ export async function geocodeAddress(query: string): Promise<{ lat: number; lng:
     })
     return data as Array<{ lat: string; lon: string }>
   })
+const firstResult = data[0]
 
-  if (!data.length) return null
-  return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) }
+if (!firstResult) return null
+
+return {
+  lat: parseFloat(firstResult.lat),
+  lng: parseFloat(firstResult.lon),
+}
 }
 
 /** Busca postos reais a partir de um texto de endereço/cidade (geocodifica e então busca ao redor). */
